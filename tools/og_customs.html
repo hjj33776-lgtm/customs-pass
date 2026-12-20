@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+  *{box-sizing:border-box;margin:0}
+  body{width:1200px;height:630px;font-family:"Pretendard Variable",Pretendard,sans-serif;background:#FBFAF7;overflow:hidden;-webkit-font-smoothing:antialiased}
+  .frame{position:relative;width:1200px;height:630px;padding:46px 52px;display:flex;gap:34px;align-items:center;
+    background:
+      radial-gradient(70% 90% at 96% 0%,rgba(43,75,224,.18),transparent 58%),
+      radial-gradient(60% 80% at 0% 100%,rgba(211,138,11,.14),transparent 60%),
+      linear-gradient(160deg,#FFFFFF 0%,#FFFBF2 55%,#EEF2FF 100%)}
+  .frame:after{content:"";position:absolute;left:8%;right:8%;top:0;height:3px;background:linear-gradient(90deg,transparent,#2B4BE0,#0E8A6B,transparent)}
+  .left{position:relative;z-index:1;width:640px;flex:none;min-width:0}
+  .brand{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+  .brand b{color:#161A2E;font-size:25px;font-weight:800;letter-spacing:-.02em}
+  .brand i{display:block;font-style:normal;color:#737A94;font-size:12.5px;font-weight:700;letter-spacing:.14em;margin-top:2px}
+  .badge{display:inline-block;margin-bottom:14px;padding:7px 14px;border-radius:999px;background:#FFF3DA;border:1px solid rgba(194,122,5,.42);color:#8C5600;font-size:14.5px;font-weight:760}
+  h1{color:#161A2E;font-size:45px;line-height:1.17;font-weight:840;letter-spacing:-.04em;white-space:nowrap}
+  h1 em{font-style:normal;background:linear-gradient(100deg,#2B4BE0,#1B33A6 55%,#0E8A6B);-webkit-background-clip:text;background-clip:text;color:transparent}
+  p.lede{margin-top:16px;color:#4A516B;font-size:18.5px;line-height:1.52;font-weight:520;letter-spacing:-.015em;max-width:600px}
+  p.lede b{color:#161A2E;font-weight:720}
+  ul{display:flex;gap:8px;margin-top:22px;padding:0;list-style:none;flex-wrap:wrap}
+  li{color:#31385C;font-size:14px;font-weight:680;padding:8px 13px;border-radius:999px;background:#fff;border:1px solid rgba(22,26,46,.13)}
+  .foot{margin-top:20px;color:#737A94;font-size:11.8px;font-weight:560}
+  .right{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;gap:11px}
+  .verdict{border-radius:24px;padding:20px 22px;color:#E8EDFA;background:radial-gradient(110% 120% at 88% 0%,rgba(255,183,90,.30),transparent 56%),linear-gradient(155deg,#3B2E6E 0%,#22306F 58%,#121A4A 100%);border:1px solid rgba(255,200,120,.36);box-shadow:0 30px 60px -40px rgba(14,25,92,.75)}
+  .verdict small{display:block;color:#FFD79A;font-size:12px;font-weight:740;letter-spacing:.06em;margin-bottom:4px}
+  .verdict b{display:block;color:#fff;font-size:36px;font-weight:840;letter-spacing:-.035em;line-height:1.15}
+  .verdict span{display:block;margin-top:6px;color:#C4CEE8;font-size:13.2px;line-height:1.5;font-weight:540}
+  .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .kpi{background:#fff;border:1px solid rgba(22,26,46,.10);border-radius:16px;padding:12px 13px;box-shadow:0 10px 24px -18px rgba(22,26,46,.35)}
+  .kpi i{display:block;font-style:normal;font-size:10.6px;font-weight:680;color:#737A94}
+  .kpi b{display:block;margin-top:3px;font-size:17px;font-weight:820;color:#161A2E;letter-spacing:-.03em}
+  .kpi.w{background:#FFF9EC;border-color:rgba(194,122,5,.3)} .kpi.w b{color:#8C5600}
+  .kpi.h{background:#F4F6FF;border-color:rgba(43,75,224,.28)} .kpi.h b{color:#1B33A6}
+  .dday{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(140deg,#202F8F,#16226B 60%,#0D1545);border:1px solid rgba(157,182,255,.35);border-radius:18px;padding:13px 18px;color:#DCE4FA}
+  .dday span{font-size:12.6px;font-weight:640}
+  .dday b{font-size:30px;font-weight:860;letter-spacing:-.045em;color:#FFD79A}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="left">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="46" height="46" aria-hidden="true"><defs><linearGradient id="ogb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B4BE0"/><stop offset="1" stop-color="#101B5C"/></linearGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#ogb)"/><rect x="9.8" y="11.2" width="17" height="13.2" rx="2.3" fill="none" stroke="#EEF3FF" stroke-width="1.9"/><path d="M18.3 11.4v4.4M13 19.1h4.4M13 22.1h2.9" stroke="#EEF3FF" stroke-width="1.7" stroke-linecap="round"/><circle cx="26.4" cy="25.6" r="5" fill="#101B5C" stroke="#9DB6FF" stroke-width="1.9"/><path d="M24.1 25.7l1.65 1.8 3.1-3.6" stroke="#9DB6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <div><b>직구통관체크</b><i>CUSTOMS PASS</i></div>
+    </div>
+    <div class="badge">2027-01-01 전자상거래 통관 변경</div>
+    <h1>2027년 1월 1일,<br>내 직구 <em>목록통관</em> 될까?</h1>
+    <p class="lede"><b>발송국 · 물품가격 · 품목 · 일회용 인증번호 6자리</b> 네 가지만 고르면 목록통관 가능·인증번호 필요·간이수입신고·일반수입신고를 바로 판정.</p>
+    <ul>
+      <li>미국 $200 · 그 외 $150</li>
+      <li>목록통관 배제 품목 $150</li>
+      <li>일회용 인증번호 6자리 필수</li>
+      <li>신고일 기준</li>
+    </ul>
+    <p class="foot">관세청고시 제2026-51호 · 특송물품 수입통관 고시 별표 1·2 · 확인일 2026-12-20 · 관세사·법률 자문 아님</p>
+  </div>
+  <div class="right">
+    <div class="verdict">
+      <small>신고일 2027-01-01 이후 · 미국발 $180 · 일반 상품</small>
+      <b>인증번호 필요</b>
+      <span>일회용 인증번호 6자리가 없으면 목록통관 불가 — 일반수입신고 전환 위험</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi h"><i>목록통관 한도</i><b>$200</b></div>
+      <div class="kpi w"><i>관부가세</i><b>조건부</b></div>
+      <div class="kpi w"><i>인증번호 6자리</i><b>아직 없음</b></div>
+    </div>
+    <div class="dday"><span>2027-01-01 시행까지</span><b>D-12</b></div>
+  </div>
+</div>
+</body>
+</html>
