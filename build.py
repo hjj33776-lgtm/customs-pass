@@ -14,11 +14,10 @@ sys.path.insert(0, str(ROOT.parent))
 import pf_mate as M  # noqa: E402
 from brand_marks import mark  # noqa: E402
 
-DOMAIN = "https://hjj33776-lgtm.github.io/customs-pass/"
+DOMAIN = "https://customs.pickteller.com/"
 HERE = "customs"
 
-# 딸깍공방 패밀리 바 18칩(기존 17개 도구 + 허브). 새 도구 편입은 대표님 확인 뒤 별도 일괄 갱신.
-# 순서·표기는 brand_sync.TOOLS 와 같다.
+# 딸깍공방 패밀리 바 19칩(18개 도구 + 허브). 순서·표기는 brand_sync.TOOLS 와 같다.
 TOOLS = [
     ("tax", "환급시계", "tax", "TAXCLOCK"),
     ("forms", "서식자판기", "forms", "FORMS"),
@@ -37,6 +36,7 @@ TOOLS = [
     ("exit", "퇴사나침반", "exit", "EXIT COMPASS"),
     ("lighthouse", "간병등대", "lighthouse", "CARE LIGHTHOUSE"),
     ("jeonse", "전세문턱", "jeonse", "JEONSE THRESHOLD"),
+    ("customs", "직구통관체크", "customs", "CUSTOMS PASS"),
 ]
 
 MATE_LINE = ("발송국·물품가격·품목·일회용 인증번호 6자리만 고르면 <b>목록통관 가능 · 인증번호 필요 · "
@@ -65,7 +65,9 @@ MATE_WORDS = [
 def family_bar(indent: str = "    ") -> str:
     rows = [f'{indent}<nav class="pf-family" aria-label="딸깍공방 무료 도구">']
     for key, name, sub, en in TOOLS + [("hub", "딸깍공방", "pickteller.com", "PICKTELLER LAB")]:
-        if key == "hub":
+        if key == HERE:
+            rows.append(f'{indent}  <a class="pf-tool is-here" aria-current="page" href="./" title="{name} — customs.pickteller.com">')
+        elif key == "hub":
             rows.append(f'{indent}  <a class="pf-tool" target="_blank" rel="noopener" href="https://pickteller.com/" title="{name} — pickteller.com">')
         else:
             rows.append(f'{indent}  <a class="pf-tool" target="_blank" rel="noopener" href="https://{sub}.pickteller.com/" title="{name} — {sub}.pickteller.com">')
@@ -108,6 +110,7 @@ def main() -> int:
         '    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n',
         encoding="utf-8")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
+    (ROOT / "CNAME").write_text("customs.pickteller.com\n", encoding="utf-8")
     print(f"index.html {len(out)/1024:.1f}KB · 패밀리 칩 {len(TOOLS) + 1}개 · 용어 {len(MATE_WORDS)}개")
     return 0
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""라이브(https://hjj33776-lgtm.github.io/customs-pass/) PC 1440 · 모바일 390 스크린샷."""
+"""라이브(https://customs.pickteller.com/) PC 1440 · 모바일 390 스크린샷."""
 import os, pathlib
 os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", "/workspace/.pw-browsers")
 os.environ.setdefault("LD_LIBRARY_PATH", "/workspace/.libs/root/usr/lib/x86_64-linux-gnu")
@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "screenshots"
-URL = "https://hjj33776-lgtm.github.io/customs-pass/"
+URL = "https://customs.pickteller.com/"
 
 def goto(pg):
     last = None

@@ -3,8 +3,8 @@
 
 사용:
   python3 work/venture/customs_pass/check_customs.py            # 로컬 (index.html + 로컬 서버)
-  python3 work/venture/customs_pass/check_customs.py --live     # https://hjj33776-lgtm.github.io/customs-pass/
-  python3 work/venture/customs_pass/check_customs.py --live https://hjj33776-lgtm.github.io/customs-pass/
+  python3 work/venture/customs_pass/check_customs.py --live     # https://customs.pickteller.com/
+  python3 work/venture/customs_pass/check_customs.py --live https://customs.pickteller.com/
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PORT = 8972
-LIVE = "https://hjj33776-lgtm.github.io/customs-pass/"
+LIVE = "https://customs.pickteller.com/"
 SHOTS = ROOT / "screenshots"
 
 
@@ -132,7 +132,7 @@ def static_checks(html: str, rep: Report):
     rep.check(html.count("localStorage") <= 8, "정적: localStorage는 체크리스트에만 사용", str(html.count("localStorage")))
     hosts = set(re.findall(r"https?://([a-zA-Z0-9._-]+)", html))
     allowed = {
-        "cdn.jsdelivr.net", "hjj33776-lgtm.github.io", "pickteller.com", "schema.org", "www.w3.org",
+        "cdn.jsdelivr.net", "customs.pickteller.com", "pickteller.com", "schema.org", "www.w3.org",
         "www.law.go.kr", "law.go.kr", "www.customs.go.kr", "customs.go.kr", "ecos.customs.go.kr",
         "www.korea.kr", "hyundaisf.com", "zicgoo.com", "logistics.onharu.app", "customs.govbrief.kr",
         "govbrief.kr", "www.taxnet.co.kr", "alzza24.com", "moneygrammar.co.kr", "therawcents.com",
@@ -143,20 +143,27 @@ def static_checks(html: str, rep: Report):
         "jeonse.pickteller.com",
     }
     rep.check(hosts <= allowed, "정적: 링크 호스트가 허용 목록 안", str(sorted(hosts - allowed)))
-    rep.check(html.count("pf-tool") >= 18, "정적: 패밀리 바 18칩(기존 17개 도구 + 허브)", str(html.count("pf-tool")))
-    rep.check('is-here' not in html.split('class="pf-family"')[1].split("</nav>")[0], "정적: 패밀리 바에 새 도구 임의 편입 없음")
+    fam = html.split('class="pf-family"')[1].split("</nav>")[0]
+    rep.check(fam.count('class="pf-tool') == 19, "정적: 패밀리 바 19칩(18개 도구 + 허브)", str(fam.count('class="pf-tool')))
+    rep.check('class="pf-tool is-here" aria-current="page" href="./" title="직구통관체크 — customs.pickteller.com"' in fam,
+              "정적: 패밀리 바 현재 칩 = 직구통관체크(is-here 1개)")
     for sub in ["tax", "forms", "quote", "payout", "seller", "homeshop", "care", "stay", "pension", "chairstack",
                 "benefit", "saju", "vitals", "imo", "exit", "lighthouse", "jeonse"]:
-        rep.check(f"https://{sub}.pickteller.com/" in html.split('class="pf-family"')[1].split("</nav>")[0], f"정적: 패밀리 바 링크 {sub}")
-    rep.check("https://pickteller.com/" in html.split('class="pf-family"')[1].split("</nav>")[0], "정적: 패밀리 바 허브 링크")
-    rep.check('rel="canonical" href="https://hjj33776-lgtm.github.io/customs-pass/"' in html, "정적: canonical = GitHub Pages URL")
+        rep.check(f"https://{sub}.pickteller.com/" in fam, f"정적: 패밀리 바 링크 {sub}")
+    rep.check("https://pickteller.com/" in fam, "정적: 패밀리 바 허브 링크")
+    rep.check('rel="canonical" href="https://customs.pickteller.com/"' in html, "정적: canonical = 커스텀 도메인")
+    rep.check('property="og:url" content="https://customs.pickteller.com/"' in html, "정적: og:url = 커스텀 도메인")
+    rep.check('property="og:image" content="https://customs.pickteller.com/assets/og.png"' in html, "정적: og:image = 커스텀 도메인")
+    rep.check("hjj33776-lgtm.github.io" not in html, "정적: 구 github.io 주소 없음")
+    rep.check((ROOT / "CNAME").exists() and (ROOT / "CNAME").read_text(encoding="utf-8").strip() == "customs.pickteller.com",
+              "정적: CNAME customs.pickteller.com")
     rep.check('name="robots" content="index,follow"' in html, "정적: robots index,follow")
     rep.check('application/ld+json' in html and '"FAQPage"' in html, "정적: JSON-LD FAQPage")
     rep.check("<!--PF_" not in html and "__APP_" not in html, "정적: 빌드 자리표시자 잔여 없음")
     rep.check(html.count("step-head > span:not(.step-n)") >= 1, "정적: step-head 정렬 패턴 사용")
     rep.check("<title>직구통관체크" in html, "정적: title 직구통관체크")
     rep.check("og:image" in html and "assets/og.png" in html, "정적: OG 이미지 메타")
-    rep.check(html.count("https://hjj33776-lgtm.github.io/customs-pass/") >= 3, "정적: 공유 URL")
+    rep.check(html.count("https://customs.pickteller.com/") >= 3, "정적: 공유 URL")
 
 
 # ── 엔진(JS) 대조 ─────────────────────────────────────────────────────────
@@ -319,7 +326,7 @@ def browser_checks(base: str, rep: Report, live: bool):
         pg.wait_for_timeout(1100)
 
         rep.check(not errs, "브라우저: 콘솔·페이지 오류 0", str(errs[:3]))
-        allowed_hosts = {"127.0.0.1", "cdn.jsdelivr.net", "hjj33776-lgtm.github.io"}
+        allowed_hosts = {"127.0.0.1", "cdn.jsdelivr.net", "customs.pickteller.com"}
         ext = hosts - allowed_hosts
         rep.check(not ext, "브라우저: 외부 요청은 웹폰트뿐", str(sorted(ext)))
 
@@ -466,7 +473,7 @@ def browser_checks(base: str, rep: Report, live: bool):
         # ── 공유 텍스트 ──
         share = pg.evaluate("window.CustomsPass.shareText()")
         rep.check("[직구통관체크]" in share and "판정: 인증번호 필요" in share and "관세사·법률 자문" in share and "2026-12-20" in share and
-                  "https://hjj33776-lgtm.github.io/customs-pass/" in share and "신고 예정일: 2027-01-01 이후" in share,
+                  "https://customs.pickteller.com/" in share and "신고 예정일: 2027-01-01 이후" in share,
                   "공유: 공유 텍스트 내용", share[:120])
         ctx.grant_permissions(["clipboard-read", "clipboard-write"])
         pg.click("#share-btn"); pg.wait_for_timeout(350)

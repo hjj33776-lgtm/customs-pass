@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hjj33776-lgtm.github.io/customs-pass/sitemap.xml
+Sitemap: https://customs.pickteller.com/sitemap.xml

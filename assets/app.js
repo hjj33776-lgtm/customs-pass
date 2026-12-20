@@ -362,7 +362,7 @@
       '· 관부가세: ' + tax.big + ' — ' + stripTags(tax.desc).split('. ')[0] + '.',
       '· 통관 절차: ' + procVal + ' / 목록통관 한도 ' + money(limit),
       '※ 관세사·법률 자문이 아닌 참고용 판정이며 최종 과세·통관 판단은 관세청 기준입니다. (확인일 2026-12-20)',
-      'https://hjj33776-lgtm.github.io/customs-pass/'
+      'https://customs.pickteller.com/'
     ].join('\n');
 
     return {

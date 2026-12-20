@@ -1,8 +1,8 @@
-# 직구통관체크 · CUSTOMS PASS (P26)
+# 직구통관체크 · CUSTOMS PASS (P27)
 
 2027-01-01 시행 전자상거래 통관 변경(전자상거래 전용 통관목록 · 일회용 인증번호 6자리)에 따른 **목록통관·간이수입신고·일반수입신고**와 **관부가세 면세 여부**를 4가지 입력으로 판정하는 정적 1페이지 도구.
 
-- 라이브: https://hjj33776-lgtm.github.io/customs-pass/ (커스텀 도메인 `customs.pickteller.com` 미등록 — 대표님 확인 후)
+- 라이브: https://customs.pickteller.com/ (2026-12-20 커스텀 도메인 연결 · 구 주소 https://hjj33776-lgtm.github.io/customs-pass/ 는 301)
 - 저장소: https://github.com/hjj33776-lgtm/customs-pass
 - 기준 확인일: **2026-12-20** · 0원 · 로그인 없음 · 서버 전송 0 · 체크리스트만 localStorage
 
@@ -59,5 +59,6 @@
 - `assets/app.css` · `assets/app.js` · `assets/favicon.svg`(고유 마크) · `assets/og.png`
 - `check_customs.py` — 로컬/`--live` 자동 검수 (정적 70+ · 엔진 408 조합 + 경계 20 + 원화 7 + D-day 10 · 브라우저 조작 · 폭 320~1440 · 다크모드 · 강제 반전 · 인쇄 PDF)
 - `shots.py` — 폭별·다크모드·상태별 스크린샷, `tools/og_shot.py` — OG 이미지 생성
-- 패밀리 바: 기존 18칩(17개 도구 + 허브). 새 도구(`customs`) 편입·허브 페이지 갱신은 대표님 확인 후 일괄 반영.
-- 커스텀 도메인: `customs.pickteller.com` 미등록(CNAME 없음). 등록 시 `build.py`의 `DOMAIN`·canonical·OG URL·CNAME을 함께 바꾼다.
+- `CNAME`(`customs.pickteller.com`) · `robots.txt` · `sitemap.xml` · `.nojekyll` · `google0a0da08af174e792.html`
+- 패밀리 바: 19칩(18개 도구 + 허브, 현재 칩 is-here = 직구통관체크). 다른 17개 도구 저장소·허브도 같은 19칩으로 통일.
+- 커스텀 도메인: `customs.pickteller.com` — 카페24 별칭 CNAME `customs` → `hjj33776-lgtm.github.io`, GitHub Pages 커스텀 도메인·Enforce HTTPS(2026-12-20).
