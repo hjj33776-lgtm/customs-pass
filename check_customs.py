@@ -140,7 +140,7 @@ def static_checks(html: str, rep: Report):
         "seller.pickteller.com", "homeshop.pickteller.com", "care.pickteller.com", "stay.pickteller.com",
         "pension.pickteller.com", "chairstack.pickteller.com", "benefit.pickteller.com", "saju.pickteller.com",
         "vitals.pickteller.com", "imo.pickteller.com", "exit.pickteller.com", "lighthouse.pickteller.com",
-        "jeonse.pickteller.com",
+        "jeonse.pickteller.com", "rental.pickteller.com",
     }
     rep.check(hosts <= allowed, "정적: 링크 호스트가 허용 목록 안", str(sorted(hosts - allowed)))
     fam = html.split('class="pf-family"')[1].split("</nav>")[0]
