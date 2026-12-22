@@ -144,7 +144,7 @@ def static_checks(html: str, rep: Report):
     }
     rep.check(hosts <= allowed, "정적: 링크 호스트가 허용 목록 안", str(sorted(hosts - allowed)))
     fam = html.split('class="pf-family"')[1].split("</nav>")[0]
-    rep.check(fam.count('class="pf-tool') == 19, "정적: 패밀리 바 19칩(18개 도구 + 허브)", str(fam.count('class="pf-tool')))
+    rep.check(fam.count('class="pf-tool') == 20, "정적: 패밀리 바 20칩(19개 도구 + 허브)", str(fam.count('class="pf-tool')))
     rep.check('class="pf-tool is-here" aria-current="page" href="./" title="직구통관체크 — customs.pickteller.com"' in fam,
               "정적: 패밀리 바 현재 칩 = 직구통관체크(is-here 1개)")
     for sub in ["tax", "forms", "quote", "payout", "seller", "homeshop", "care", "stay", "pension", "chairstack",
