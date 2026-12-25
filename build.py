@@ -39,6 +39,7 @@ TOOLS = [
     ("customs", "직구통관체크", "customs", "CUSTOMS PASS"),
     ("rental", "보편문턱", "rental", "RENTAL THRESHOLD"),
     ("alba", "알바보험돋보기", "alba", "ALBA INSURANCE"),
+    ("relocate", "이전수당", "move", "RELOCATE BENEFIT"),
 ]
 
 MATE_LINE = ("발송국·물품가격·품목·일회용 인증번호 6자리만 고르면 <b>목록통관 가능 · 인증번호 필요 · "
